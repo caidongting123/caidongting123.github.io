@@ -7,7 +7,7 @@
 (() => {
 'use strict';
 
-const INTRO_SRC = 'assets/intro-cosmos.mp3?v=20261223d';
+const INTRO_SRC = 'assets/intro-cosmos.mp3?v=20261223f';
 const HANDOFF_MS = 27600; // 第 7 幕尾声与 00 同音高无缝接轨点
 
 let enabled = false;
@@ -398,8 +398,8 @@ function playSfx(kind) {
 /* ---------- 懒加载并控制 09 序幕播放与无缝淡出 ---------- */
 function ensureMp3() {
   if (mp3Loaded) return;
+  audioEl.preload = 'auto';
   audioEl.src = INTRO_SRC;
-  audioEl.load();
   mp3Loaded = true;
 }
 
@@ -422,19 +422,23 @@ function startIntroAt(sec) {
   setDrone(false, 0.28);
 
   const clamped = Math.max(0, Math.min(29.4, sec));
-  const playNow = () => {
-    if (!enabled || phase !== 'intro') return;
+  if (mediaWired && ctx && mediaGain) {
+    const now = ctx.currentTime;
+    mediaGain.gain.cancelScheduledValues(now);
+    mediaGain.gain.setValueAtTime(0.0001, now);
+    mediaGain.gain.linearRampToValueAtTime(0.92, now + 0.28);
+  }
+  if (audioEl.readyState >= 1) {
     try { audioEl.currentTime = clamped; } catch {}
-    if (mediaWired && ctx && mediaGain) {
-      const now = ctx.currentTime;
-      mediaGain.gain.cancelScheduledValues(now);
-      mediaGain.gain.setValueAtTime(0.0001, now);
-      mediaGain.gain.linearRampToValueAtTime(0.92, now + 0.28);
-    }
-    audioEl.play().catch(() => {});
-  };
-  if (audioEl.readyState >= 1) playNow();
-  else audioEl.addEventListener('loadedmetadata', playNow, { once: true });
+  } else {
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (enabled && phase === 'intro') {
+        try { audioEl.currentTime = clamped; } catch {}
+      }
+    }, { once: true });
+  }
+  // 必须在点击事件同步调用 play()，确保手机 Safari / 微信内置浏览器与远程 HTTPS 均立刻起播
+  audioEl.play().catch(() => {});
 }
 
 function enterAmbient(fadeOutSec = 0.85) {
