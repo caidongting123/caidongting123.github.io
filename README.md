@@ -11,7 +11,8 @@
 - `world-data.js`：8 个领域、45 块碎片与配图数据
 - `world.js` / `world.css`：3D 星图渲染引擎、三种视图与双主题样式
 - `director.js` / `director.css`：30 秒开场 7 段刻度、随机探索与联系浮层
-- `assets/`：页面实际引用的图片与二维码资源
+- `sound.js` / `assets/intro-cosmos.mp3`：默认静音懒加载的 30 秒柔和深空序幕、探索态展厅底音与 3D 镜头缩放/交互微声
+- `assets/`：页面实际引用的图片、二维码与开场配乐资源
 - `.nojekyll`：跳过 Jekyll 构建，直接托管静态文件
 
 ## 更新方式

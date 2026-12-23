@@ -82,7 +82,8 @@
   transition:all .18s ease;white-space:nowrap;
 }
 .reel-ctrl:hover{color:var(--ink);border-color:var(--acc-line);background:var(--acc-soft)}
-.reel-ctrl.is-paused{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-txt)}
+.reel-ctrl.is-paused,.reel-ctrl.is-on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-txt)}
+.reel-ctrl .s-ico{font-size:10px;line-height:1;color:var(--acc)}
 .reel-ctrl kbd{
   font-family:var(--mono);font-size:8.5px;padding:0 4px;border-radius:3px;
   border:1px solid var(--line);color:var(--ink3);line-height:1.3;
